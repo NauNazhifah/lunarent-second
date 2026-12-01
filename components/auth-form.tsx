@@ -57,7 +57,7 @@ export function AuthForm({ defaultMode }: { defaultMode: Mode }) {
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-5 py-10">
-      <Link href="/" className="display mb-8 text-xl font-bold text-garnet">
+      <Link href="/" className="display brand mb-8 text-xl font-bold text-garnet">
         MyLunaList
       </Link>
 

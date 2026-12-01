@@ -8,7 +8,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   return (
     <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
       <header className="flex flex-col items-start gap-3 border-b border-ink/15 py-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-        <Link href="/dashboard" className="display text-xl font-bold text-garnet">
+        <Link href="/dashboard" className="display brand text-xl font-bold text-garnet">
           MyLunaList
         </Link>
         <nav className="flex flex-wrap items-center gap-1 sm:gap-2">

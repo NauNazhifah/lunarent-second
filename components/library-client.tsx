@@ -20,10 +20,10 @@ const STATUS_LABEL: Record<string, string> = {
 };
 
 const STATUS_STYLE: Record<string, string> = {
-  want_to_read: "bg-cream text-ink",
-  reading: "bg-goldfinch text-bistre",
+  want_to_read: "bg-sky text-ink",
+  reading: "bg-butter text-ink",
   completed: "bg-garnet text-parchment",
-  dropped: "bg-ink/10 text-ink/70",
+  dropped: "bg-peach text-ink",
 };
 
 type Meta = { page: number; limit: number; total: number; totalPages: number };

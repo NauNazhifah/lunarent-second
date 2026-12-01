@@ -1,16 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bistre: #210100;
-  --color-goldfinch: #e6a341;
-  --color-butter: #fece79;
-  --color-indian-red: #b14a36;
-  --color-garnet: #8c0902;
-  --color-parchment: #fbf1de;
-  --color-cream: #f6e5c6;
-  --color-ink: #2a120c;
-  --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
-  --font-body: "Iowan Old Style", Georgia, "Times New Roman", serif;
+  /* Bold constellation palette — after Olive St Studio */
+  --color-bistre: #5c0e12; /* deep maroon — headings, dark surfaces */
+  --color-goldfinch: #f0492b; /* orange-red — accent, stars, progress */
+  --color-butter: #f5f5b0; /* pale yellow */
+  --color-indian-red: #3b3ad4; /* vivid blue — labels, links */
+  --color-garnet: #6b0f12; /* dark maroon — primary */
+  --color-parchment: #f7edd3; /* cream — page background */
+  --color-cream: #efe2c2; /* deeper cream — tracks, skeleton */
+  --color-ink: #2a1512; /* warm near-black — text */
+
+  --color-lilac: #c9a0dc;
+  --color-peach: #f7a583;
+  --color-sky: #c5d0f0;
+  --color-olive: #9baf1c;
+
+  --font-display: "Arial Black", "Franklin Gothic Heavy", Impact, "Helvetica Neue", sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 :root {
@@ -22,8 +29,12 @@ body {
   color: var(--color-ink);
   font-family: var(--font-body);
   background-image:
-    radial-gradient(circle at 12% 8%, rgba(230, 163, 65, 0.16), transparent 45%),
-    radial-gradient(circle at 88% 4%, rgba(177, 74, 54, 0.12), transparent 42%);
+    radial-gradient(circle at 12% 6%, rgba(201, 160, 220, 0.38), transparent 42%),
+    radial-gradient(circle at 90% 4%, rgba(197, 208, 240, 0.55), transparent 44%),
+    radial-gradient(circle at 88% 94%, rgba(247, 165, 131, 0.32), transparent 46%),
+    radial-gradient(circle at 6% 96%, rgba(155, 175, 28, 0.22), transparent 42%),
+    radial-gradient(rgba(42, 21, 18, 0.05) 1px, transparent 1.6px);
+  background-size: auto, auto, auto, auto, 18px 18px;
   background-attachment: fixed;
 }
 
@@ -33,14 +44,25 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-garnet);
+  outline: 2px solid var(--color-indian-red);
   outline-offset: 2px;
 }
 
 @layer components {
   .display {
     font-family: var(--font-display);
-    letter-spacing: -0.015em;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.04;
+  }
+
+  .brand {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    transform: rotate(-2deg);
   }
 
   .rule-ornament {
@@ -52,17 +74,31 @@ body {
   .rule-ornament::before,
   .rule-ornament::after {
     content: "";
-    height: 1px;
+    height: 2px;
     flex: 1;
     background: linear-gradient(90deg, transparent, currentColor, transparent);
-    opacity: 0.5;
+    opacity: 0.4;
+  }
+
+  /* Scalloped/wavy colour band, coloured with text utilities (currentColor) */
+  .scallop-band {
+    height: 22px;
+    background-image:
+      linear-gradient(currentColor, currentColor),
+      radial-gradient(circle 11px at 50% 0, currentColor 98%, #0000 100%);
+    background-size: 100% 11px, 22px 11px;
+    background-position: 0 0, 0 11px;
+    background-repeat: no-repeat, repeat-x;
+  }
+  .scallop-band-flip {
+    transform: scaleY(-1);
   }
 
   .ticket {
     position: relative;
-    background: #fffaf0;
-    border: 1px solid rgba(42, 18, 12, 0.14);
-    box-shadow: 0 1px 0 rgba(42, 18, 12, 0.06), 0 12px 32px -24px rgba(33, 1, 0, 0.6);
+    background: #fffdf6;
+    border: 2px solid var(--color-ink);
+    box-shadow: 6px 6px 0 rgba(42, 21, 18, 0.16);
   }
 
   .ticket-notch {
@@ -73,10 +109,11 @@ body {
   }
 
   .stripe-band {
-    background-image: repeating-linear-gradient(
-      -45deg,
-      var(--color-garnet) 0 8px,
-      var(--color-goldfinch) 8px 16px
+    background-image: linear-gradient(
+      90deg,
+      var(--color-goldfinch) 0 33.33%,
+      var(--color-lilac) 33.33% 66.66%,
+      var(--color-sky) 66.66% 100%
     );
   }
 
@@ -88,48 +125,57 @@ body {
     min-height: 2.75rem;
     padding: 0.5rem 1.25rem;
     font-size: 0.875rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
+    font-weight: 800;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    border: 1px solid transparent;
-    transition: transform 120ms ease, background-color 120ms ease, color 120ms ease;
+    border: 2px solid var(--color-ink);
+    border-radius: 999px;
+    transition: transform 120ms ease, background-color 120ms ease, color 120ms ease,
+      box-shadow 120ms ease;
   }
   .btn:active {
-    transform: translateY(1px);
+    transform: translate(2px, 2px);
   }
   .btn-primary {
     background: var(--color-garnet);
     color: var(--color-parchment);
+    box-shadow: 3px 3px 0 var(--color-ink);
   }
   .btn-primary:hover {
-    background: var(--color-indian-red);
+    background: var(--color-goldfinch);
+    color: var(--color-ink);
+  }
+  .btn-primary:active {
+    box-shadow: 1px 1px 0 var(--color-ink);
   }
   .btn-ghost {
-    background: transparent;
-    border-color: rgba(42, 18, 12, 0.3);
+    background: var(--color-parchment);
     color: var(--color-ink);
   }
   .btn-ghost:hover {
-    background: rgba(254, 206, 121, 0.35);
+    background: var(--color-butter);
   }
 
   .field {
     width: 100%;
     min-height: 2.75rem;
     padding: 0.5rem 0.75rem;
-    background: #fffdf7;
-    border: 1px solid rgba(42, 18, 12, 0.25);
+    background: #fffdf6;
+    border: 2px solid var(--color-ink);
+    border-radius: 0.75rem;
     color: var(--color-ink);
     font-size: 0.95rem;
   }
   .field:focus {
     border-color: var(--color-indian-red);
+    box-shadow: 0 0 0 3px rgba(59, 58, 212, 0.18);
+    outline: none;
   }
   .label {
     display: block;
     margin-bottom: 0.35rem;
     font-size: 0.7rem;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--color-indian-red);

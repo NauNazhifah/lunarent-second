@@ -9,7 +9,7 @@ export default async function LandingPage() {
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-5 sm:px-8">
       <header className="flex items-center justify-between border-b border-ink/15 py-5">
-        <span className="display text-xl font-bold tracking-tight text-garnet">MyLunaList</span>
+        <span className="display brand text-xl font-bold tracking-tight text-garnet">MyLunaList</span>
         <nav className="flex items-center gap-2">
           <Link href="/login" className="btn btn-ghost px-2.5 text-[0.65rem] sm:px-5 sm:text-sm">
             Sign in
@@ -27,7 +27,7 @@ export default async function LandingPage() {
           </p>
           <h1 className="display text-4xl leading-[1.05] font-bold text-bistre sm:text-5xl lg:text-6xl">
             Keep every story
-            <span className="block text-garnet">on one warm shelf.</span>
+            <span className="mt-2 inline-block bg-butter px-2 text-garnet">on one warm shelf.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/80">
             Novels, manhwa, manga, and comics — tracked chapter by chapter. Note what you loved,
@@ -44,7 +44,7 @@ export default async function LandingPage() {
         </div>
 
         <div className="relative">
-          <div className="stripe-band h-3 w-full" aria-hidden />
+          <div className="scallop-band text-goldfinch" aria-hidden />
           <div className="ticket overflow-hidden p-6 sm:p-8">
             <p className="text-[0.65rem] font-bold uppercase tracking-[0.3em] text-indian-red">
               Admit one
@@ -68,7 +68,7 @@ export default async function LandingPage() {
               No. 0001 · Est. 2026
             </div>
           </div>
-          <div className="stripe-band mt-2 h-1.5 w-full" aria-hidden />
+          <div className="scallop-band scallop-band-flip mt-2 text-lilac" aria-hidden />
         </div>
       </section>
 
